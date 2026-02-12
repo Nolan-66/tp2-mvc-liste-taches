@@ -1,4 +1,3 @@
-// ===== Héritage : Task (base) + AdvancedTask (avec catégorie) =====
 class Task {
     constructor(id, text) {
         this.id = id;
@@ -9,11 +8,10 @@ class Task {
 class AdvancedTask extends Task {
     constructor(id, text, category) {
         super(id, text);
-        this.category = category; // "travail" | "maison" | "divers"
+        this.category = category; 
     }
 }
 
-// ===== Singleton : un seul modèle dans toute l’app =====
 class TaskModelSingleton {
     static #instance = null;
 
@@ -21,7 +19,7 @@ class TaskModelSingleton {
         if (TaskModelSingleton.#instance) {
             return TaskModelSingleton.#instance;
         }
-        this.tasks = []; // AdvancedTask[]
+        this.tasks = []; 
         this.nextId = 1;
 
         TaskModelSingleton.#instance = this;

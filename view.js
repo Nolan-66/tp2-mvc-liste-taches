@@ -1,11 +1,9 @@
-// ===== Abstraction : classe abstraite =====
 class TaskRenderer {
     render(task) {
         throw new Error("TaskRenderer.render() doit être implémentée");
     }
 }
 
-// ===== Renderers concrets (par catégorie) =====
 class TravailTaskRenderer extends TaskRenderer {
     render(task) {
         return this.#renderBase(task, "task task-travail");
@@ -45,21 +43,17 @@ class DiversTaskRenderer extends TaskRenderer {
     }
 }
 
-// ===== Vue =====
 class TaskView {
     constructor() {
         this.taskList = document.getElementById("task-list");
         this.taskInput = document.getElementById("task-input");
         this.addButton = document.getElementById("add-btn");
 
-        // NEW (TP2)
         this.categorySelect = document.getElementById("category-select");
         this.filterSelect = document.getElementById("category-filter");
 
-        // drag state
         this.dragFromIndex = null;
 
-        // renderer mapping
         this.renderers = {
             travail: new TravailTaskRenderer(),
             maison: new MaisonTaskRenderer(),
@@ -74,10 +68,8 @@ class TaskView {
             const renderer = this.renderers[task.category] || this.renderers.divers;
             const li = renderer.render(task);
 
-            // important pour le reorder (index)
             li.dataset.index = index;
 
-            // contenu
             const handle = document.createElement("span");
             handle.className = "drag-handle";
             handle.textContent = "⋮⋮";
@@ -103,11 +95,11 @@ class TaskView {
     }
 
     getSelectedCategory() {
-        return this.categorySelect.value; // travail/maison/divers
+        return this.categorySelect.value; 
     }
 
     getSelectedFilter() {
-        return this.filterSelect.value; // all/travail/maison/divers
+        return this.filterSelect.value;
     }
 
     clearInput() {

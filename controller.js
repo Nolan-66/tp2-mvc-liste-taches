@@ -1,6 +1,6 @@
 class TaskController {
     constructor(modelSingleton, view) {
-        this.model = modelSingleton; // singleton instance
+        this.model = modelSingleton; 
         this.view = view;
         this.currentFilter = "all";
 
@@ -24,8 +24,6 @@ class TaskController {
     }
 
     handleReorder(fromIndex, toIndex) {
-        // ⚠️ reorder sur la liste filtrée -> pour un TP, on fait simple :
-        // on applique le reorder uniquement sur la liste complète si filtre = all
         if (this.currentFilter !== "all") return;
 
         this.model.moveTask(fromIndex, toIndex);
