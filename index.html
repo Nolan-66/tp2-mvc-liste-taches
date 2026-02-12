@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Application Liste de Tâches - TP2</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <h1>Application de Liste de Tâches Évoluée</h1>
+
+    <!-- ========================= -->
+    <!-- FORMULAIRE AJOUT TÂCHE -->
+    <!-- ========================= -->
+
+    <div class="add-section">
+        <input 
+            type="text" 
+            id="task-input" 
+            placeholder="Nouvelle tâche..."
+        >
+
+        <select id="category-select">
+            <option value="travail">Travail</option>
+            <option value="maison">Maison</option>
+            <option value="divers" selected>Divers</option>
+        </select>
+
+        <button id="add-btn">Ajouter</button>
+    </div>
+
+    <!-- ========================= -->
+    <!-- FILTRE PAR CATÉGORIE -->
+    <!-- ========================= -->
+
+    <div class="filter-section">
+        <label for="category-filter">Filtrer :</label>
+        <select id="category-filter">
+            <option value="all" selected>Toutes</option>
+            <option value="travail">Travail</option>
+            <option value="maison">Maison</option>
+            <option value="divers">Divers</option>
+        </select>
+    </div>
+
+    <!-- ========================= -->
+    <!-- LISTE DES TÂCHES -->
+    <!-- ========================= -->
+
+    <ul id="task-list"></ul>
+
+    <!-- ========================= -->
+    <!-- SCRIPTS MVC -->
+    <!-- ========================= -->
+
+    <script src="model.js"></script>
+    <script src="view.js"></script>
+    <script src="controller.js"></script>
+
+    <script>
+        // Singleton obligatoire TP2
+        const model = TaskModelSingleton.getInstance();
+        const view = new TaskView();
+        const controller = new TaskController(model, view);
+    </script>
+
+</body>
+</html>
